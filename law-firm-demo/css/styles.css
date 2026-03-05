@@ -1,0 +1,406 @@
+/* ==========================================================================
+   Variables de color y tipografía base
+   ========================================================================== */
+:root {
+  --azul-oscuro: #070d1a;
+  --azul-medio: #101932;
+  --dorado: #d4af37;
+  --dorado-suave: #f4e2a1;
+  --gris-claro: #f5f6fa;
+}
+
+/* Activar desplazamiento suave entre secciones ancladas */
+* {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background-color: #ffffff;
+  color: #1f2933;
+}
+
+/* ==========================================================================
+   Navbar
+   ========================================================================== */
+.navbar {
+  background: rgba(7, 13, 26, 0.98);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+}
+
+.navbar-brand {
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--dorado) !important;
+  text-transform: uppercase;
+}
+
+.navbar-nav .nav-link {
+  font-weight: 500;
+  color: #e5e7eb !important;
+  padding-inline: 1rem;
+}
+
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+  color: var(--dorado) !important;
+}
+
+/* ==========================================================================
+   Hero (portada principal)
+   ========================================================================== */
+header.hero {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  position: relative;
+  color: #ffffff;
+
+  /* Imagen principal en /img/hero.jpg con degradado oscuro */
+  background-image:
+    linear-gradient(120deg, rgba(7, 13, 26, 0.9), rgba(16, 25, 50, 0.9)),
+    url("../img/hero.png");
+  background-size: cover;
+  background-position: center;
+
+  /* Compensar altura de navbar sticky */
+  padding-top: 76px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero-kicker {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.8rem;
+  color: var(--dorado-suave);
+  font-weight: 500;
+  margin-bottom: 0.75rem;
+}
+
+.hero-title {
+  font-size: clamp(2.4rem, 4vw, 3.4rem);
+  font-weight: 700;
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.hero-subtitle {
+  font-size: 1.05rem;
+  color: #e5e7eb;
+  margin-bottom: 1.75rem;
+}
+
+.btn-dorado {
+  background: var(--dorado);
+  border-color: var(--dorado);
+  color: #111827;
+  font-weight: 600;
+  padding: 0.8rem 1.8rem;
+  border-radius: 999px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+}
+
+.btn-dorado:hover {
+  background: #e0c15b;
+  border-color: #e0c15b;
+  color: #020617;
+}
+
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #cbd5f5;
+}
+
+.hero-meta-item i {
+  color: var(--dorado);
+  margin-right: 0.5rem;
+}
+
+/* ==========================================================================
+   Estructura general de secciones
+   ========================================================================== */
+section {
+  padding-block: 4.5rem;
+}
+
+.section-title {
+  font-weight: 700;
+  font-size: 1.9rem;
+  margin-bottom: 0.75rem;
+}
+
+.section-subtitle {
+  color: #6b7280;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 2.5rem;
+  font-size: 0.98rem;
+}
+
+/* ==========================================================================
+   Servicios
+   ========================================================================== */
+.card-servicio {
+  border: none;
+  border-radius: 1.25rem;
+  padding: 2.2rem 1.8rem;
+  background: #ffffff;
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.08);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-servicio::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), transparent);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+}
+
+.card-servicio:hover::before {
+  opacity: 1;
+}
+
+.card-servicio:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.15);
+}
+
+.icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(16, 25, 50, 0.95);
+  color: var(--dorado);
+  font-size: 1.7rem;
+  margin-bottom: 1.2rem;
+}
+
+/* ==========================================================================
+   Sobre Nosotros
+   ========================================================================== */
+.bg-gris-claro {
+  background: var(--gris-claro);
+}
+
+.sobre-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.badge-experiencia {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(212, 175, 55, 0.12);
+  color: #854d0e;
+  font-size: 0.8rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.sobre-imagen-main {
+  border-radius: 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 25px 60px rgba(15, 23, 42, 0.28);
+}
+
+.sobre-imagen-main img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.sobre-imagen-badge {
+  position: absolute;
+  bottom: 1.2rem;
+  left: 1.2rem;
+  background: rgba(7, 13, 26, 0.96);
+  padding: 0.85rem 1.2rem;
+  border-radius: 0.9rem;
+  color: #e5e7eb;
+  font-size: 0.8rem;
+  box-shadow: 0 16px 35px rgba(0, 0, 0, 0.5);
+}
+
+.sobre-imagen-badge strong {
+  color: var(--dorado);
+  display: block;
+  font-size: 0.9rem;
+}
+
+/* ==========================================================================
+   Por qué elegirnos
+   ========================================================================== */
+.bg-oscuro {
+  background: radial-gradient(circle at top left, #18233f 0, #070d1a 55%, #020617 100%);
+  color: #e5e7eb;
+}
+
+.razon-card {
+  background: rgba(15, 23, 42, 0.88);
+  border-radius: 1.25rem;
+  padding: 1.8rem 1.5rem;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  height: 100%;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.razon-card:hover {
+  transform: translateY(-4px);
+  background: rgba(17, 24, 39, 0.98);
+  border-color: rgba(212, 175, 55, 0.65);
+  box-shadow: 0 20px 50px rgba(15, 23, 42, 0.75);
+}
+
+.razon-card i {
+  font-size: 1.9rem;
+  color: var(--dorado);
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   Contacto / Formulario
+   ========================================================================== */
+.contacto-card {
+  border-radius: 1.5rem;
+  padding: 2.5rem 2.2rem;
+  border: 1px solid #e5e7eb;
+  box-shadow: 0 16px 40px rgba(15, 23, 42, 0.08);
+  background: #ffffff;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.9rem;
+  border-color: #d1d5db;
+  padding: 0.75rem 0.9rem;
+  font-size: 0.95rem;
+}
+
+.form-control:focus {
+  border-color: var(--dorado);
+  box-shadow: 0 0 0 0.15rem rgba(212, 175, 55, 0.35);
+}
+
+/* ==========================================================================
+   Botón flotante de WhatsApp
+   ========================================================================== */
+.whatsapp-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1040;
+}
+
+.whatsapp-btn a {
+  width: 60px;
+  height: 60px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #25d366;
+  color: #ffffff;
+  font-size: 2rem;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.whatsapp-btn a:hover {
+  transform: translateY(-4px);
+  background-color: #1ebe5d;
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.45);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+  background: #020617;
+  color: #9ca3af;
+  padding-top: 3rem;
+  padding-bottom: 1.75rem;
+}
+
+footer h5 {
+  color: #e5e7eb;
+  font-size: 1.05rem;
+  margin-bottom: 1rem;
+}
+
+footer a {
+  color: #9ca3af;
+  text-decoration: none;
+  font-size: 0.9rem;
+}
+
+footer a:hover {
+  color: var(--dorado);
+}
+
+.footer-bottom {
+  border-top: 1px solid #111827;
+  margin-top: 1.75rem;
+  padding-top: 1.25rem;
+  font-size: 0.85rem;
+  color: #6b7280;
+}
+
+/* ==========================================================================
+   Utilidades y ajustes responsivos
+   ========================================================================== */
+.text-dorado {
+  color: var(--dorado) !important;
+}
+
+@media (max-width: 991.98px) {
+  header.hero {
+    text-align: center;
+  }
+
+  .hero-content {
+    margin-inline: auto;
+  }
+
+  .hero-meta {
+    justify-content: center;
+  }
+
+  .sobre-wrapper {
+    flex-direction: column;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .contacto-card {
+    padding: 2rem 1.4rem;
+  }
+
+  .whatsapp-btn a {
+    width: 54px;
+    height: 54px;
+    font-size: 1.7rem;
+  }
+}
+
